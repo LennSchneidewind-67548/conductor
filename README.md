@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.png">
+  <img alt="conductor" src="docs/assets/header-light.png">
+</picture>
+
 # conductor
 
 A Claude Code plugin for solo projects where your time should go into **ideas, look-and-feel and sign-off**, not into session admin.
