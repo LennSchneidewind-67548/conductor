@@ -32,7 +32,7 @@ If no worker is running (you're at a stop waiting on the user, or between steps)
 If this session didn't spawn the running work (e.g. `/conductor:break` in a fresh session), you can't wait on it: check `git worktree list` and `gh pr list --search "head:conductor/" --limit 5`, log what you see, and continue at step 3.
 
 ## 3. Checkpoint
-1. Make sure the main checkout is on the default branch with nothing uncommitted. Remove an implementer worktree only if it's clean and its branch is pushed (`git -C <path> status --short` empty, nothing in `git -C <path> log @{u}..`); leave any other one, since it holds work that isn't on GitHub yet.
+1. Make sure the main checkout is on the default branch with nothing uncommitted. For each implementer worktree (`git worktree list`): if it has uncommitted work, commit it there as `WIP: <part>` (leave out files the Pipeline part rules forbid, and local-only files) and push the branch; then remove the worktree. A later worker runs in its own fresh worktree and can't reach an old one, so work left in a worktree is work it can't continue. Log the WIP commit's sha in the ledger.
 2. Update the ledger: `Stage` is the step that resumes, `Paused: <YYYY-MM-DD HH:MM> · next: <pending>`, and a log line `- <time> paused · next: <pending>`.
 3. Send this and stop:
    ```

@@ -76,7 +76,7 @@ For each part in the phase's Parts table, in order:
    2. If the implementer's worktree still exists, remove it: `git worktree list`, then `git worktree remove <path>`.
    3. Update the ledger and post one line: `P<n> part <X> merged (#<pr>)`.
 
-After a `/clear` or a new session, you can't `SendMessage` agents from the old session. Spawn a fresh implementer and tell it to continue the existing branch and PR. If the ledger shows an unfixed review round, tell it to fix the must-fix list in the latest `conductor review round` comment on the PR.
+After a `/clear` or a new session, you can't `SendMessage` agents from the old session. Spawn a fresh implementer and tell it to continue the existing branch and PR. First make sure everything is on that branch on GitHub: if the old worker's worktree still exists, commit any uncommitted work there as `WIP: <part>`, push, and `git worktree remove` it. A new worker runs in its own worktree and can't use the old one (it reports `BLOCKED` otherwise). The same goes for a worker that stopped early, e.g. on a usage limit. If the ledger shows an unfixed review round, tell it to fix the must-fix list in the latest `conductor review round` comment on the PR.
 
 ## 6. Review (stop: review) and phase boundary
 After a phase's last part merges, if the phase has browser or device checks, or the Pipeline marks every phase for review:
@@ -85,6 +85,7 @@ After a phase's last part merges, if the phase has browser or device checks, or 
 3. Handle the reply:
    - **"ok"** → mark the phase reviewed in the ledger, then go to the phase boundary.
    - **Issues** → turn them into a fix part. Spawn the implementer with a task brief listing the issues and point it at the phase file. Then review and merge as in step 5, and rebuild for a second look.
+   - **An issue that survives a fix round and that no browser or simulator check reproduces** → don't send another guess. The next fix part is a **diagnostics build**: a temporary on-device readout (measurements, computed styles, which element sits where) that the user screenshots, plus a ledger note that a later part removes it. Fix from what it shows.
 
 A phase with no review goes straight to the phase boundary once its last part merges.
 
@@ -94,7 +95,7 @@ A phase with no review goes straight to the phase boundary once its last part me
 
 ## 7. Sign-off (stop: sign-off)
 After the last phase is reviewed:
-1. Spawn `conductor:planner` in mode `signoff-docs`. Review and merge it like a part (one reviewer pass).
+1. Spawn `conductor:planner` in mode `signoff-docs`. Pass it the facts from the ledger that the plan files may not record: which device-review issues were confirmed fixed (and in which build), and which review rounds fixed something a PLAN.md deviation still describes as open. Review and merge it like a part (one reviewer pass).
 2. Run `python3 <this skill's directory>/scripts/usage.py <slug>` for the Usage line, then write `design/<feature>/RETRO.md` and commit it through a small PR (format in `references/ledger.md`).
 3. Send the sign-off message: what shipped (PRs), deviations, and the retro's "Improve conductor" items.
 4. When the user says done, delete `.conductor/ledger.md` and say the session can be closed.

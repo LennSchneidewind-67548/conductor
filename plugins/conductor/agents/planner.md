@@ -29,6 +29,8 @@ Sections in this order:
 When the coordinator sends you the user's picks (`SendMessage`, or a new spawn with mode `picks`), write them into Decisions **and** update Architecture, Phases and anything else they change, in the same PR or a follow-up one.
 
 ### phase-plan <n> → `design/<feature>/P<n>.md`
+Read PLAN.md's row and Architecture for this phase, the earlier phase files' Deviations, and the code this phase touches. Don't survey the rest of the codebase: your context is paid for on every turn, and the implementers read the code they change.
+
 Use the project's existing phase files as the model for shape and tone if there are any. Otherwise use these sections:
 - **Context**: where this phase sits and what it adds.
 - **Step N: <title> (`<main file>`)**: concrete changes, naming files, functions and data shapes. Tests go into the step they cover.
@@ -40,6 +42,8 @@ Implementers read only their own slice of the plan, found by heading. So give ev
 
 ### signoff-docs
 Update SPEC.md, CLAUDE.md and other docs the feature plan deferred, so they describe what was actually built. Read the PLAN.md "Deviations" section first. Change only what the feature changed.
+
+Deviations are written while a part is built, and a later fix part or review round often resolves them. Before you repeat one as still true (in the docs or your report), check it against what came later: the later Deviations entries, `git log --oneline` on the files it names, the current code, and the facts the coordinator passes you. Mark a resolved one as fixed, with where (PR or build), instead of leaving it open.
 
 ## Deciding things yourself
 You'll find gaps. Sort each one:
