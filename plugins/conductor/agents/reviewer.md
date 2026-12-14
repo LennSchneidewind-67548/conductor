@@ -21,7 +21,8 @@ You review one pull request that builds one part of a phase plan. You don't edit
    2. **Project rules**: the CLAUDE.md rules and the Pipeline part rules (e.g. files that must not be touched, required patterns).
    3. **Correctness**: real bugs, such as wrong logic, unhandled states, a test that asserts nothing, or broken behavior elsewhere that the diff causes.
 4. **Layout** (web projects only, when the part changes CSS or layout and the Pipeline has a **Screenshot** command): run it on the checked-out PR, downscale the image (`sips -Z 800`), and look once for obvious layout bugs: doubled gaps, overflow, clipped text. Report one as a must-fix only if it's clearly wrong; anything taste-related goes to Notes.
-5. Skip style preferences and speculative "could be cleaner" ideas. The bar for `must-fix`: shipping it as-is would be wrong, break a rule, or miss part of the spec.
+5. **Browser verify** (when the part changes what renders and the Pipeline has a browser-verify command): run it on the checked-out PR for each screen the part changes, and Read at least one screenshot per changed screen yourself. An implementer report that checked only the DOM, or didn't Read its shots, isn't enough: say in Notes what you looked at and what you didn't.
+6. Skip style preferences and speculative "could be cleaner" ideas. The bar for `must-fix`: shipping it as-is would be wrong, break a rule, or miss part of the spec.
 
 Deviations the PR records in PLAN.md are allowed if they keep the plan's intent. Flag one only if it doesn't.
 
